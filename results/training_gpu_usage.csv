@@ -1,0 +1,3 @@
+model,training_status,training_gpu_count,micro_batch_size_per_gpu,gradient_accumulation_steps,effective_batch_size,learning_rate,training_wall_hours,gpu_hours,gpu0_peak_allocated_gb,gpu1_peak_allocated_gb,sum_peak_allocated_gb,gpu0_peak_reserved_gb,gpu1_peak_reserved_gb,sum_peak_reserved_gb,active_parameters_per_step,active_parameter_fraction_per_step,masked_gradient_backend
+full_finetune,success,2,8,2,32,0.00002,0.626185,1.252370,8.1378,8.1378,16.2756,8.3633,8.3633,16.7266,361821120,1.0,standard_autograd
+lora,success,2,8,2,32,0.00020,0.599344,1.198687,1.1380,1.1380,2.2760,1.5898,1.5898,3.1796,6553600,1.0,standard_autograd
