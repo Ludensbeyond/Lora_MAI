@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "method": "full",
+  "micro_batch_per_gpu": 16,
+  "gradient_accumulation": 2,
+  "world_size": 2,
+  "effective_global_batch": 64
+}

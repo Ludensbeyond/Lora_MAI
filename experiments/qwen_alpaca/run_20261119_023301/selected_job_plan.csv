@@ -1,0 +1,5 @@
+﻿job_number,model,dataset,method
+1,Qwen/Qwen2.5-0.5B-Instruct,alpaca,base
+2,Qwen/Qwen2.5-0.5B-Instruct,alpaca,full
+3,Qwen/Qwen2.5-0.5B-Instruct,alpaca,lora
+4,Qwen/Qwen2.5-0.5B-Instruct,alpaca,altlora

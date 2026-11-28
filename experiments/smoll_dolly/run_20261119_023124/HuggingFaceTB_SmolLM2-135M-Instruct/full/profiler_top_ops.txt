@@ -1,0 +1,41 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          BENCH_forward         0.00%       0.000us         0.00%       0.000us       0.000us     122.981ms       125.60%     122.981ms     122.981ms             1  
+                                        BENCH_optimizer         0.00%       0.000us         0.00%       0.000us       0.000us      48.415ms        49.45%      48.415ms      48.415ms             1  
+                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us      40.611ms        41.48%      40.611ms      40.611ms             1  
+                                               aten::mm         5.03%      38.842ms         6.63%      51.192ms      60.726us      16.710ms        17.07%      16.734ms      19.850us           843  
+                                            aten::copy_         2.23%      17.191ms         4.48%      34.584ms      18.126us      15.606ms        15.94%      15.606ms       8.179us          1908  
+                                aten::_foreach_addcdiv_         0.03%     219.703us         0.04%     291.562us     145.781us       8.640ms         8.82%       8.640ms       4.320ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       8.640ms         8.82%       8.640ms     960.019us             9  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       8.416ms         8.60%       8.416ms       8.227us          1023  
+                                   aten::_foreach_lerp_         0.02%     184.279us         0.03%     256.834us     128.417us       6.631ms         6.77%       6.631ms       3.315ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       6.631ms         6.77%       6.631ms     828.819us             8  
+                                aten::_foreach_addcmul_         0.01%     113.396us         0.02%     168.148us      84.074us       6.628ms         6.77%       6.628ms       3.314ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       6.628ms         6.77%       6.628ms     736.486us             9  
+                                              aten::mul         3.18%      24.596ms         4.67%      36.046ms      29.741us       5.961ms         6.09%       5.961ms       4.918us          1212  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       5.550ms         5.67%       5.550ms      13.029us           426  
+                                    aten::_foreach_sqrt         0.05%     351.787us         0.21%       1.604ms     801.769us       4.701ms         4.80%       4.701ms       2.350ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       4.701ms         4.80%       4.701ms     587.564us             8  
+                                    aten::_foreach_div_         0.01%      73.853us         0.02%     123.810us      61.905us       4.678ms         4.78%       4.678ms       2.339ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       4.678ms         4.78%       4.678ms     584.688us             8  
+       aten::_amp_foreach_non_finite_check_and_unscale_         0.01%      64.489us         0.02%     122.428us     122.428us       4.675ms         4.77%       4.675ms       4.675ms             1  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       4.675ms         4.77%       4.675ms     667.909us             7  
+                                    aten::_foreach_add_         0.05%     348.327us         0.09%     674.567us     168.642us       4.650ms         4.75%       4.650ms       1.162ms             4  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       4.650ms         4.75%       4.650ms     581.248us             8  
+                                    aten::_foreach_mul_         0.01%      88.731us         0.02%     144.283us      72.141us       4.637ms         4.74%       4.637ms       2.319ms             2  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us       4.637ms         4.74%       4.637ms     579.684us             8  
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_...         0.00%       0.000us         0.00%       0.000us       0.000us       3.468ms         3.54%       3.468ms      19.265us           180  
+         turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us       2.862ms         2.92%       2.862ms      23.850us           120  
+                                             aten::add_         0.42%       3.235ms         0.72%       5.578ms       9.220us       2.500ms         2.55%       2.500ms       4.132us           605  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       2.175ms         2.22%       2.175ms      10.260us           212  
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us       2.083ms         2.13%       2.083ms      23.143us            90  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       2.036ms         2.08%       2.036ms       4.207us           484  
+turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us       1.811ms         1.85%       1.811ms      29.685us            61  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.738ms         1.77%       1.738ms       7.240us           240  
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_...         0.00%       0.000us         0.00%       0.000us       0.000us       1.724ms         1.76%       1.724ms      14.366us           120  
+                                              aten::sum         0.37%       2.822ms         0.55%       4.259ms      23.401us       1.575ms         1.61%       1.575ms       8.654us           182  
+void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us       1.452ms         1.48%       1.452ms      12.100us           120  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 772.306ms
+Self CUDA time total: 97.915ms

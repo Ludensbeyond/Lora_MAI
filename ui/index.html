@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoRA and AltLoRA — 99.512 Mathematics for AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">99.512 Mathematics for AI</p>
+      <h1>What a rank-32 update costs</h1>
+      <p class="lede">Eight archived runs compare an untouched model, a full AdamW update, standard LoRA, and an alternating low-rank update. The same held-out split is scored each time. This page only reads those finished numbers.</p>
+    </header>
+
+    <section class="formula" aria-labelledby="update-heading">
+      <h2 id="update-heading">The update</h2>
+      <p class="eq">h = W<sub>0</sub>x + (α / r) B A x</p>
+      <p>W<sub>0</sub> stays frozen. A is r by d<sub>in</sub> and B is d<sub>out</sub> by r, with r = 32. LoRA writes a gradient for both factors on every step. AltLoRA writes a gradient for A on even steps and for B on odd steps. The forward pass still multiplies by both factors.</p>
+    </section>
+
+    <section class="methods" aria-label="Methods">
+      <article>
+        <h2>Base</h2>
+        <p>No training. The pretrained model is only evaluated.</p>
+      </article>
+      <article>
+        <h2>Full</h2>
+        <p>Every backbone weight, stored in fp32, with AdamW and learning rate 2e-5.</p>
+      </article>
+      <article>
+        <h2>LoRA</h2>
+        <p>Rank-32 factors on the query, key, value, and output projections. Both factors are active every step.</p>
+      </article>
+      <article>
+        <h2>AltLoRA</h2>
+        <p>The same factors. Even steps update only the right factor. Odd steps update only the left factor, and its Adam moments stay put on the other step.</p>
+      </article>
+    </section>
+
+    <section class="explorer" aria-labelledby="results-heading">
+      <div class="explorer-head">
+        <h2 id="results-heading">Archived results</h2>
+        <p id="tally"></p>
+      </div>
+      <form>
+        <label>Model
+          <select id="model"></select>
+        </label>
+        <label>Dataset
+          <select id="dataset"></select>
+        </label>
+      </form>
+      <div id="charts" class="charts"></div>
+      <div class="table-scroll">
+        <table>
+          <caption>Held-out scores for the selected model and dataset. Memory is the summed peak allocated across the two training GPUs.</caption>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Test loss</th>
+              <th>Perplexity</th>
+              <th>Token F1</th>
+              <th>ROUGE-L</th>
+              <th>Numeric exact %</th>
+              <th>Peak GiB</th>
+              <th>Minutes</th>
+              <th>Trained params</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="error-note" class="error-note" hidden></p>
+    </section>
+
+    <section class="notes" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What these numbers do not say</h2>
+      <ul>
+        <li>Rank was fixed at 32. The runs do not show that 32 was required.</li>
+        <li>SmolLM2 adapters used learning rate 2e-4 and alpha 64. Qwen adapters used 5e-5 and alpha 32. The two models are not a matched learning-rate comparison.</li>
+        <li>Qwen full fine-tuning ran out of memory on a 14.56 GiB T4. Those four jobs have no test loss.</li>
+        <li>Prompts in these archived runs were capped at 128 tokens and answers at 64. A new run from <code>code/math-for-ai-updated.ipynb</code> uses 1024 and 512, so it will not reproduce this table exactly.</li>
+        <li>Alpaca here is the larger Kaggle export, not the original 52k Stanford set. GSM8K’s useful score is numeric exact-match, because the gold answer is the final number. Exact string match on Alpaca is a weak headline.</li>
+        <li>SAMSum training prompts that also appeared in the official test set were removed before these runs.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Plain HTML, CSS, and JavaScript. No UI library and no network request. The figures are copied from <code>results/benchmark_overview.csv</code>. The run files live in <code>experiments/</code>. Training again writes a new copy under <code>local_runs/</code> and does not change this page.</p>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

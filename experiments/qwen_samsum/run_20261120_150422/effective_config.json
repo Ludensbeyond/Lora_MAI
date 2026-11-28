@@ -1,0 +1,144 @@
+{
+  "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "dataset_names": [
+    "samsum"
+  ],
+  "methods": [
+    "base",
+    "full",
+    "lora",
+    "altlora"
+  ],
+  "seed": 42,
+  "epochs": 5,
+  "batch_per_gpu": 32,
+  "gradient_accumulation": 1,
+  "num_gpus": 2,
+  "eval_batch": 16,
+  "max_prompt_tokens": 128,
+  "max_answer_tokens": 64,
+  "generation_new_tokens": 64,
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "model_hparams": {
+    "HuggingFaceTB/SmolLM2-135M-Instruct": {
+      "learning_rate": 0.0002,
+      "optimizer": "adamw_torch",
+      "scheduler": "cosine",
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "max_grad_norm": 1.0,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "source": "Hugging Face TRL LoRA SFT learning-rate guidance, combined with the SmolLM2 publisher SFT cosine/0.10 warmup schedule (the SmolLM2 official 1e-3 is NOT represented as a LoRA recommendation).",
+      "source_urls": [
+        "https://huggingface.co/docs/trl/peft_integration",
+        "https://github.com/huggingface/alignment-handbook/blob/main/recipes/smollm2/sft/config_smol.yaml"
+      ]
+    },
+    "HuggingFaceTB/SmolLM2-360M-Instruct": {
+      "learning_rate": 0.0002,
+      "optimizer": "adamw_torch",
+      "scheduler": "cosine",
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "max_grad_norm": 1.0,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "source": "Hugging Face TRL LoRA SFT learning-rate guidance, combined with the SmolLM2 publisher SFT cosine/0.10 warmup schedule.",
+      "source_urls": [
+        "https://huggingface.co/docs/trl/peft_integration",
+        "https://github.com/huggingface/alignment-handbook/blob/main/recipes/smollm2/sft/config_smol.yaml"
+      ]
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "learning_rate": 5e-05,
+      "optimizer": "adamw_torch",
+      "scheduler": "cosine",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "max_grad_norm": 1.0,
+      "rank": 32,
+      "alpha": 32,
+      "dropout": 0.05,
+      "source": "Alibaba Cloud Qwen2.5 fine-tune guide uses 5e-5 and LoRA rank/alpha 32; benchmark-specific choices are AdamW, cosine schedule and warmup .05 (not claimed as Qwen publisher mandates).",
+      "source_urls": [
+        "https://www.alibabacloud.com/help/en/pai/use-cases/deploy-fine-tune-and-evaluate-a-qwen-2-5-model"
+      ]
+    },
+    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+      "learning_rate": 0.0002,
+      "optimizer": "adamw_torch",
+      "scheduler": "constant_with_warmup",
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "max_grad_norm": 0.3,
+      "rank": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "source": "TinyLlama creators sft/finetune.py defaults: AdamW, 2e-4, constant LR and 3% warmup (implemented with constant_with_warmup), weight decay 0, grad clipping .3; adapter rank/alpha/dropout are research choices because that script targets full SFT.",
+      "source_urls": [
+        "https://github.com/jzhang38/TinyLlama/blob/main/sft/finetune.py"
+      ]
+    }
+  },
+  "full_learning_rate": 2e-05,
+  "save_models": false,
+  "enable_gpu_sampling": true,
+  "enable_post_train_profiler": true,
+  "output_root": "/kaggle/working/tinyllm_benchmark_runs",
+  "input_root": "/kaggle/input",
+  "file_overrides": {},
+  "method_batch_settings": {
+    "base": {
+      "micro_batch": null,
+      "accumulation": null
+    },
+    "full": {
+      "micro_batch": 32,
+      "accumulation": 1
+    },
+    "lora": {
+      "micro_batch": 32,
+      "accumulation": 1
+    },
+    "altlora": {
+      "micro_batch": 32,
+      "accumulation": 1
+    }
+  },
+  "auto_batch_candidates": [
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "target_batch_per_gpu": 32
+}

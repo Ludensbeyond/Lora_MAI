@@ -1,0 +1,42 @@
+{
+  "dataset": "samsum",
+  "source": "/kaggle/input/datasets/nileshmalode1/samsum-dataset-text-summarization/samsum-train.csv",
+  "official_splits": {
+    "test": {
+      "path": "/kaggle/input/datasets/nileshmalode1/samsum-dataset-text-summarization/samsum-test.csv",
+      "rows": 819
+    },
+    "val": {
+      "path": "/kaggle/input/datasets/nileshmalode1/samsum-dataset-text-summarization/samsum-validation.csv",
+      "rows": 818
+    }
+  },
+  "split_sizes": {
+    "train": 14638,
+    "val": 814,
+    "test": 819
+  },
+  "seed": 42,
+  "source_url": "https://www.kaggle.com/datasets/nileshmalode1/samsum-dataset-text-summarization",
+  "source_columns": [
+    "id",
+    "dialogue",
+    "summary"
+  ],
+  "dropped_unlabeled_rows": 1,
+  "cross_split_duplicate_report": {
+    "train_overlaps_official": 93,
+    "validation_overlaps_test": 4,
+    "example_train_prompts": [
+      "Summarize this dialogue:\nPeter: Did you hear what happened at school today?\r\nJack: No?\r\nPeter: There’s been kind of an e",
+      "Summarize this dialogue:\nEleonor: ok gals where do we meet up next Sunday?\r\nPatricia: I'm out, my mother in law has bday",
+      "Summarize this dialogue:\nVictor: do you need me to pick you up from the airport\r\nDavid: that would be neat\r\nVictor: what"
+    ],
+    "example_validation_prompts": [
+      "Summarize this dialogue:\nMadison: Hello Lawrence are you through with the article?\r\nLawrence: Not yet sir. \r\nLawrence: B",
+      "Summarize this dialogue:\nThelma: i dont have anything to wear\r\nLouisa: your wardrobe is full of clothes\r\nThelma: but i h",
+      "Summarize this dialogue:\nKim: Hey Ben, I see you are online today.\r\nBen: Hey\r\nKim: You are offly quite this days did you"
+    ]
+  },
+  "diagnostic_warnings": []
+}

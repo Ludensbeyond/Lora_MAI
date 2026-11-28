@@ -1,0 +1,5 @@
+﻿job_number,model,dataset,method
+1,HuggingFaceTB/SmolLM2-135M-Instruct,samsum,base
+2,HuggingFaceTB/SmolLM2-135M-Instruct,samsum,full
+3,HuggingFaceTB/SmolLM2-135M-Instruct,samsum,lora
+4,HuggingFaceTB/SmolLM2-135M-Instruct,samsum,altlora

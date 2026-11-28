@@ -1,0 +1,9 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1118 12:29:49.976250941 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{'train_runtime': 1.4362, 'train_samples_per_second': 44.562, 'train_steps_per_second': 0.696, 'train_loss': 1.3305528163909912, 'epoch': 0.0006557377049180328}
+BATCH PROBE PASSED: lora micro=32 accumulation=1

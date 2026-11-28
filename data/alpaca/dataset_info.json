@@ -1,0 +1,26 @@
+{
+  "dataset": "alpaca",
+  "source": "/kaggle/input/datasets/thedevastator/alpaca-instructions-word-level-classification/train.csv",
+  "official_splits": {},
+  "split_sizes": {
+    "train": 97556,
+    "val": 12196,
+    "test": 12194
+  },
+  "seed": 42,
+  "source_url": "https://www.kaggle.com/datasets/thedevastator/alpaca-instructions-word-level-classification",
+  "source_columns": [
+    "input",
+    "instruction",
+    "text",
+    "output"
+  ],
+  "dropped_unlabeled_rows": 13,
+  "cross_split_duplicate_report": {
+    "train_overlaps_official": 0,
+    "validation_overlaps_test": 0,
+    "example_train_prompts": [],
+    "example_validation_prompts": []
+  },
+  "diagnostic_warnings": []
+}

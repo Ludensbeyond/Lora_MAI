@@ -1,0 +1,10 @@
+[
+  {
+    "micro_batch_per_gpu": 32,
+    "accumulation": 1,
+    "passed": true,
+    "oom": false,
+    "exit_code": 0,
+    "log": "/kaggle/working/tinyllm_benchmark_runs/run_20261120_140850/gsm8k/Qwen_Qwen2.5-0.5B-Instruct/lora/batch_probe_32.log"
+  }
+]

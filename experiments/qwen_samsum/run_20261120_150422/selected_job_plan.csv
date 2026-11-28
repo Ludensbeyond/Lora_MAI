@@ -1,0 +1,5 @@
+﻿job_number,model,dataset,method
+1,Qwen/Qwen2.5-0.5B-Instruct,samsum,base
+2,Qwen/Qwen2.5-0.5B-Instruct,samsum,full
+3,Qwen/Qwen2.5-0.5B-Instruct,samsum,lora
+4,Qwen/Qwen2.5-0.5B-Instruct,samsum,altlora

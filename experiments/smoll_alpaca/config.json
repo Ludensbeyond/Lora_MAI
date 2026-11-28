@@ -1,0 +1,55 @@
+{
+  "models": [
+    "HuggingFaceTB/SmolLM2-135M-Instruct"
+  ],
+  "dataset_names": [
+    "alpaca"
+  ],
+  "methods": [
+    "base",
+    "full",
+    "lora",
+    "altlora"
+  ],
+  "full_learning_rate": 2e-05,
+  "epochs": 5,
+  "batch_per_gpu": 32,
+  "gradient_accumulation": 1,
+  "method_batch_settings": {
+    "base": {
+      "micro_batch": null,
+      "accumulation": null
+    },
+    "full": {
+      "micro_batch": 32,
+      "accumulation": 1
+    },
+    "lora": {
+      "micro_batch": 32,
+      "accumulation": 1
+    },
+    "altlora": {
+      "micro_batch": 32,
+      "accumulation": 1
+    }
+  },
+  "auto_batch_candidates": [
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "target_batch_per_gpu": 32,
+  "num_gpus": null,
+  "eval_batch": 16,
+  "max_prompt_tokens": 128,
+  "max_answer_tokens": 64,
+  "generation_new_tokens": 64,
+  "seed": 42,
+  "save_models": false,
+  "enable_gpu_sampling": true,
+  "enable_post_train_profiler": true,
+  "output_root": "/kaggle/working/tinyllm_benchmark_runs"
+}

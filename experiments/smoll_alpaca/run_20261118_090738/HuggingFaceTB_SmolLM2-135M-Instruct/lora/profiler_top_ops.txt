@@ -1,0 +1,41 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          BENCH_forward         0.00%       0.000us         0.00%       0.000us       0.000us     197.291ms       201.54%     197.291ms     197.291ms             1  
+                                               aten::mm         8.02%      80.655ms        10.14%     102.008ms      64.075us      42.149ms        43.06%      42.149ms      26.475us          1592  
+                                            aten::copy_         2.46%      24.747ms         4.77%      48.019ms      21.154us      16.746ms        17.11%      16.746ms       7.377us          2270  
+                                              aten::mul         3.26%      32.833ms         4.65%      46.805ms      30.976us      10.155ms        10.37%      10.155ms       6.721us          1511  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       8.857ms         9.05%       8.857ms      11.268us           786  
+                                        BENCH_optimizer         0.00%       0.000us         0.00%       0.000us       0.000us       8.476ms         8.66%       8.476ms       8.476ms             1  
+turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us       7.037ms         7.19%       7.037ms      58.646us           120  
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us       6.783ms         6.93%       6.783ms      45.221us           150  
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us       5.467ms         5.59%       5.467ms      22.781us           240  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       4.753ms         4.86%       4.753ms       8.769us           542  
+                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us       4.675ms         4.78%       4.675ms       4.675ms             1  
+void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us       4.659ms         4.76%       4.659ms      19.412us           240  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       4.484ms         4.58%       4.484ms       4.374us          1025  
+turing_fp16_s1688gemm_fp16_256x64_ldg8_f2f_stages_32...         0.00%       0.000us         0.00%       0.000us       0.000us       4.468ms         4.56%       4.468ms      74.472us            60  
+                     aten::_efficient_attention_forward         0.10%       1.049ms         0.30%       2.990ms      49.839us       3.595ms         3.67%       3.595ms      59.912us            60  
+fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchMemEf...         0.00%       0.000us         0.00%       0.000us       0.000us       3.595ms         3.67%       3.595ms      59.912us            60  
+                    aten::_efficient_attention_backward         0.07%     728.767us         0.26%       2.643ms      88.091us       3.594ms         3.67%       3.742ms     124.750us            30  
+fmha_cutlassB_f16_aligned_64x64_k64_sm75(PyTorchMemE...         0.00%       0.000us         0.00%       0.000us       0.000us       3.594ms         3.67%       3.594ms     119.794us            30  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       3.356ms         3.43%       3.356ms       4.863us           690  
+                                              aten::add         0.98%       9.904ms         1.50%      15.048ms      25.038us       3.235ms         3.30%       3.235ms       5.383us           601  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       2.924ms         2.99%       2.924ms       7.497us           390  
+void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us       2.855ms         2.92%       2.855ms      11.896us           240  
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_...         0.00%       0.000us         0.00%       0.000us       0.000us       2.495ms         2.55%       2.495ms      20.794us           120  
+                                             aten::add_         0.45%       4.506ms         0.79%       7.919ms      11.963us       2.314ms         2.36%       2.314ms       3.496us           662  
+                                   aten::native_dropout         0.92%       9.223ms         1.59%      16.030ms      66.792us       2.082ms         2.13%       2.082ms       8.673us           240  
+void at::native::(anonymous namespace)::fused_dropou...         0.00%       0.000us         0.00%       0.000us       0.000us       2.082ms         2.13%       2.082ms       8.673us           240  
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us       1.669ms         1.70%       1.669ms      13.908us           120  
+                                              aten::cat         0.24%       2.397ms         0.34%       3.452ms      28.525us       1.569ms         1.60%       1.569ms      12.965us           121  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us       1.562ms         1.60%       1.562ms      13.017us           120  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.560ms         1.59%       1.560ms       8.574us           182  
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us       1.521ms         1.55%       1.521ms      50.708us            30  
+                                              aten::sum         0.22%       2.198ms         0.33%       3.369ms      27.840us       1.426ms         1.46%       1.426ms      11.787us           121  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.397ms         1.43%       1.397ms       9.311us           150  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.365ms         1.39%       1.365ms       3.792us           360  
+                                             aten::mean         0.29%       2.888ms         0.40%       3.974ms      32.844us       1.338ms         1.37%       1.338ms      11.057us           121  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.006s
+Self CUDA time total: 97.891ms

@@ -1,0 +1,26 @@
+{
+  "dataset": "dolly",
+  "source": "/kaggle/input/datasets/yousefsaeedian/databricksdatabricks-dolly-15k/dolly_15k.csv",
+  "official_splits": {},
+  "split_sizes": {
+    "train": 12010,
+    "val": 1498,
+    "test": 1503
+  },
+  "seed": 42,
+  "source_url": "https://www.kaggle.com/datasets/yousefsaeedian/databricksdatabricks-dolly-15k",
+  "source_columns": [
+    "instruction",
+    "context",
+    "response",
+    "category"
+  ],
+  "dropped_unlabeled_rows": 0,
+  "cross_split_duplicate_report": {
+    "train_overlaps_official": 0,
+    "validation_overlaps_test": 0,
+    "example_train_prompts": [],
+    "example_validation_prompts": []
+  },
+  "diagnostic_warnings": []
+}

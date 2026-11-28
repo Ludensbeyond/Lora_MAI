@@ -1,0 +1,63 @@
+﻿model,dataset,method,status,model_hparams,learning_rate,optimizer_name,scheduler_name,training_seconds,gpu_hours,train_loss,test_loss,test_perplexity,test_loss_tokens,train_examples,val_examples,test_examples,train_batch_size_per_gpu,gradient_accumulation_steps,num_gpus,effective_batch_size,total_parameters,trainable_parameters,active_parameters_even_step,active_parameters_odd_step,generation_examples,generation_seconds,generated_padded_tokens,generated_tokens_per_s,generation_exact_percent,generation_token_f1,generation_rouge_l_f1,generation_numeric_exact_percent,gpu0_train_wall_seconds,gpu0_peak_allocated_gib,gpu0_peak_reserved_gib,gpu0_optimizer_state_gib,gpu0_profile_status,gpu1_train_wall_seconds,gpu1_peak_allocated_gib,gpu1_peak_reserved_gib,gpu1_optimizer_state_gib,gpu1_profile_status,worker_exit_code,orchestrator_wall_seconds,error,gpu0_avg_gpu_util_percent,gpu0_avg_torch_allocated_gib,gpu0_avg_smi_used_gib,gpu0_gpu_sample_count,gpu0_profile_backward_wall_ms,gpu0_profile_optimizer_wall_ms,gpu0_profile_cuda_kernel_events,gpu0_profile_cuda_launch_api_events,gpu0_audited_inactive_tensors,gpu0_inactive_gradient_violations,gpu0_inactive_weight_state_violations,gpu1_avg_gpu_util_percent,gpu1_avg_torch_allocated_gib,gpu1_avg_smi_used_gib,gpu1_gpu_sample_count,gpu1_profile_backward_wall_ms,gpu1_profile_optimizer_wall_ms,gpu1_audited_inactive_tensors,gpu1_inactive_gradient_violations,gpu1_inactive_weight_state_violations
+Qwen/Qwen2.5-0.5B-Instruct,samsum,base,success,"{""learning_rate"": 5e-05, ""optimizer"": ""adamw_torch"", ""scheduler"": ""cosine"", ""warmup_ratio"": 0.05, ""weight_decay"": 0.0, ""betas"": [0.9, 0.999], ""eps"": 1e-08, ""max_grad_norm"": 1.0, ""rank"": 32, ""alpha"": 32, ""dropout"": 0.05, ""source"": ""Alibaba Cloud Qwen2.5 fine-tune guide uses 5e-5 and LoRA rank/alpha 32; benchmark-specific choices are AdamW, cosine schedule and warmup .05 (not claimed as Qwen publisher mandates)."", ""source_urls"": [""https://www.alibabacloud.com/help/en/pai/use-cases/deploy-fine-tune-and-evaluate-a-qwen-2-5-model""]}",,,,0.0,0.0,,2.3704047771687513,10.701723220745839,21518,14638,814,819,,,2,,494032768,0,0,0,819,124.169,52416,422.134,0.0,0.25583,0.18182,,0.0,0.9278974533081055,0.96875,0.0,not_applicable_base,0.0,0.9278974533081055,0.96875,0.0,not_applicable_base,0,221.292,,,,,,,,,,,,,,,,,,,,,
+Qwen/Qwen2.5-0.5B-Instruct,samsum,full,failed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1,91.61,"Traceback (most recent call last):
+  File ""/kaggle/working/tinyllm_all_in_one_worker.py"", line 1055, in train_worker
+    sampler.start();started=time.perf_counter();train_result=trainer.train()
+                                                             ~~~~~~~~~~~~~^^
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/trainer.py"", line 2325, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/trainer.py"", line 2674, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/trainer.py"", line 4020, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/trainer.py"", line 4110, in compute_loss
+    outputs = model(**inputs)
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py"", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py"", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/distributed.py"", line 1699, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/distributed.py"", line 1524, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py"", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py"", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/accelerate/utils/operations.py"", line 943, in forward
+    return model_forward(*args, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/accelerate/utils/operations.py"", line 931, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.13/dist-packages/torch/amp/autocast_mode.py"", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py"", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py"", line 467, in forward
+    loss = self.loss_function(logits=logits, labels=labels, vocab_size=self.config.vocab_size, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/loss/loss_utils.py"", line 67, in ForCausalLMLoss
+    loss = fixed_cross_entropy(logits, shift_labels, num_items_in_batch, ignore_index, **kwargs)
+  File ""/usr/local/lib/python3.13/dist-packages/transformers/loss/loss_utils.py"", line 36, in fixed_cross_entropy
+    loss = nn.functional.cross_entropy(source, target, ignore_index=ignore_index, reduction=reduction)
+  File ""/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py"", line 3504, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        label_smoothing,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.75 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.64 GiB is free. Including non-PyTorch memory, this process has 12.92 GiB memory in use. Of the allocated memory 11.23 GiB is allocated by PyTorch, and 1.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+",,,,,,,,,,,,,,,,,,,,
+Qwen/Qwen2.5-0.5B-Instruct,samsum,lora,success,"{""learning_rate"": 5e-05, ""optimizer"": ""adamw_torch"", ""scheduler"": ""cosine"", ""warmup_ratio"": 0.05, ""weight_decay"": 0.0, ""betas"": [0.9, 0.999], ""eps"": 1e-08, ""max_grad_norm"": 1.0, ""rank"": 32, ""alpha"": 32, ""dropout"": 0.05, ""source"": ""Alibaba Cloud Qwen2.5 fine-tune guide uses 5e-5 and LoRA rank/alpha 32; benchmark-specific choices are AdamW, cosine schedule and warmup .05 (not claimed as Qwen publisher mandates)."", ""source_urls"": [""https://www.alibabacloud.com/help/en/pai/use-cases/deploy-fine-tune-and-evaluate-a-qwen-2-5-model""]}",5e-05,adamw_torch,cosine,1861.085,1.0339,1.7765035129530462,1.749143961936482,5.749678624962902,21518,14638,814,819,32,1,2,64,498358144,4325376,4325376,4325376,819,113.214,33874,299.204,0.366,0.40656,0.31744,,1861.0848399390002,11.767770290374756,13.78125,0.032227277755737305,success,1861.084836342,11.767770290374756,13.404296875,0.032227277755737305,success,0,2065.68,,97.69493392070484,1.2763622909915604,13.994652567455947,908,313.428,10.786,6984,6902,0,0,0,97.72246696035242,1.2438767439468317,12.249578400330396,908,330.775,6.898,0,0,0
+Qwen/Qwen2.5-0.5B-Instruct,samsum,altlora,success,"{""learning_rate"": 5e-05, ""optimizer"": ""adamw_torch"", ""scheduler"": ""cosine"", ""warmup_ratio"": 0.05, ""weight_decay"": 0.0, ""betas"": [0.9, 0.999], ""eps"": 1e-08, ""max_grad_norm"": 1.0, ""rank"": 32, ""alpha"": 32, ""dropout"": 0.05, ""source"": ""Alibaba Cloud Qwen2.5 fine-tune guide uses 5e-5 and LoRA rank/alpha 32; benchmark-specific choices are AdamW, cosine schedule and warmup .05 (not claimed as Qwen publisher mandates)."", ""source_urls"": [""https://www.alibabacloud.com/help/en/pai/use-cases/deploy-fine-tune-and-evaluate-a-qwen-2-5-model""]}",5e-05,adamw_torch,cosine,1936.375,1.0758,1.8224180996157717,1.7825277842424074,5.94486477716038,21518,14638,814,819,32,1,2,64,498358144,4325376,2752512,1572864,819,132.083,33056,250.267,0.366,0.40514,0.31659,,1936.3749859500003,11.767770290374756,13.76953125,0.0322265625,success,1936.3749948140003,11.767770290374756,13.390625,0.0322265625,success,0,2155.777,,97.87288135593221,1.2753663673602715,13.998977919756356,945,410.977,22.104,7540,7362,96,0,0,97.55132275132276,1.2891278912781408,12.24017547123016,945,394.481,22.442,96,0,0

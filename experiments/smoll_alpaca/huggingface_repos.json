@@ -1,0 +1,1 @@
+{"repos": [{"repoId": "HuggingFaceTB/SmolLM2-135M-Instruct", "repoType": "model", "commitHash": "12fd25f77366fa6b3b4b768ec3050bf629380bac", "filePaths": ["generation_config.json", "config.json", "tokenizer.json", "merges.txt", "model.safetensors", "special_tokens_map.json", "tokenizer_config.json", "vocab.json"]}]}

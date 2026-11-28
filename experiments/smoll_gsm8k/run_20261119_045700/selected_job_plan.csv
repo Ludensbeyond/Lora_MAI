@@ -1,0 +1,5 @@
+﻿job_number,model,dataset,method
+1,HuggingFaceTB/SmolLM2-135M-Instruct,gsm8k,base
+2,HuggingFaceTB/SmolLM2-135M-Instruct,gsm8k,full
+3,HuggingFaceTB/SmolLM2-135M-Instruct,gsm8k,lora
+4,HuggingFaceTB/SmolLM2-135M-Instruct,gsm8k,altlora

@@ -1,0 +1,10 @@
+[
+  {
+    "micro_batch_per_gpu": 32,
+    "accumulation": 1,
+    "passed": true,
+    "oom": false,
+    "exit_code": 0,
+    "log": "/kaggle/working/tinyllm_benchmark_runs/run_20261118_090738/alpaca/HuggingFaceTB_SmolLM2-135M-Instruct/altlora/batch_probe_32.log"
+  }
+]

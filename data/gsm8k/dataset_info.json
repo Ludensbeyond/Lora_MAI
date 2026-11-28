@@ -1,0 +1,29 @@
+{
+  "dataset": "gsm8k",
+  "source": "/kaggle/input/datasets/thedevastator/grade-school-math-8k-q-a/main_train.csv",
+  "official_splits": {
+    "test": {
+      "path": "/kaggle/input/datasets/thedevastator/grade-school-math-8k-q-a/main_test.csv",
+      "rows": 1319
+    }
+  },
+  "split_sizes": {
+    "train": 6726,
+    "val": 747,
+    "test": 1319
+  },
+  "seed": 42,
+  "source_url": "https://www.kaggle.com/datasets/thedevastator/grade-school-math-8k-q-a",
+  "source_columns": [
+    "question",
+    "answer"
+  ],
+  "dropped_unlabeled_rows": 0,
+  "cross_split_duplicate_report": {
+    "train_overlaps_official": 0,
+    "validation_overlaps_test": 0,
+    "example_train_prompts": [],
+    "example_validation_prompts": []
+  },
+  "diagnostic_warnings": []
+}

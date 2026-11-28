@@ -1,0 +1,234 @@
+:root {
+  --paper: #f3efe4;
+  --card: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #ddd4c4;
+  --base: #8a8175;
+  --full: #1f3a5f;
+  --lora: #0e6b62;
+  --altlora: #a15c38;
+  --fail: #8f2d2d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1, h2, .eq {
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h2 { margin: 0 0 8px; font-size: 1.35rem; }
+
+.lede, .formula p, .notes li, footer p, .explorer-head p {
+  max-width: 68ch;
+}
+
+.formula, .explorer, .notes, footer {
+  margin-top: 36px;
+}
+
+.eq {
+  margin: 0 0 10px;
+  padding: 16px 18px;
+  background: var(--card);
+  border-left: 4px solid var(--lora);
+  font-size: 1.55rem;
+}
+
+.methods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.methods article, .explorer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+
+.methods h2 { font-size: 1.05rem; }
+.methods p { margin: 0; font-size: 0.92rem; }
+
+.explorer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.explorer-head p { margin: 0; color: var(--muted); }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0 8px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+select {
+  min-width: 220px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--lora);
+  outline-offset: 2px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  margin: 18px 0 8px;
+}
+
+.chart h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.chart-note {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr 4.2rem;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.bar-name, .bar-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+}
+
+.bar-name { text-transform: lowercase; }
+.bar-value { text-align: right; }
+
+.bar-track {
+  height: 14px;
+  background: #efeae0;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+
+.bar-fill.base, .swatch.base { background: var(--base); }
+.bar-fill.full, .swatch.full { background: var(--full); }
+.bar-fill.lora, .swatch.lora { background: var(--lora); }
+.bar-fill.altlora, .swatch.altlora { background: var(--altlora); }
+
+.bar-missing { color: var(--fail); font-size: 0.78rem; }
+
+.table-scroll { overflow-x: auto; margin-top: 12px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+}
+
+caption {
+  caption-side: bottom;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+th {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee6d8;
+  white-space: nowrap;
+}
+
+tr.failed td { color: var(--fail); }
+
+.error-note {
+  margin: 12px 0 0;
+  color: var(--fail);
+}
+
+.notes ul { margin: 8px 0 0; padding-left: 1.2rem; }
+.notes li { margin: 6px 0; }
+
+footer {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+@media (max-width: 860px) {
+  .methods, .charts { grid-template-columns: 1fr; }
+  .explorer-head { display: block; }
+}
