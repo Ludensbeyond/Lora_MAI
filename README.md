@@ -101,7 +101,7 @@ py -3.12 -m venv .venv
 
 On Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate` before installing the kernel. Pick that environment as the notebook kernel, then run the cells from Step 0 downward. Step 1 installs the CUDA 12.6 build of PyTorch when the kernel cannot see a GPU. Restart the kernel after that and start again at Step 0.
 
-Step 0 chooses the jobs. The default is SmolLM2-135M on SAMSum, all four methods: 4 jobs. The archived table used both models and all four datasets, which is 32 jobs. The global batch stays 64 on one GPU or on two: fewer examples pass through the GPU at once, and the gradients are accumulated. A GPU count that does not divide 64 stops before training, so the batch does not silently change. The first run also downloads the selected pretrained model from Hugging Face.
+Step 0 chooses the jobs. The default is SmolLM2-135M on SAMSum, full fine-tuning only: 1 job. LoRA and AltLoRA are selected by adding them to `SELECTED_METHODS`. The archived table used both models and all four datasets, which is 32 jobs. The global batch stays 64 on one GPU or on two: fewer examples pass through the GPU at once, and the gradients are accumulated. A GPU count that does not divide 64 stops before training, so the batch does not silently change. The first run also downloads the selected pretrained model from Hugging Face.
 
 This notebook keeps prompts at 1024 tokens and answers at 512. The archived runs used 128 and 64, so a new run is not a replay of `experiments/`. It also writes a model ZIP for each finished method. Those files are large. If every micro-batch runs out of memory, that job is recorded as failed and the next one starts. Qwen full fine-tuning needs about 8 GiB before activations.
 
